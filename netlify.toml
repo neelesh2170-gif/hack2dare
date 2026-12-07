@@ -1,0 +1,11 @@
+# The repository is a Python project (FastAPI API + Streamlit dashboard) that
+# Netlify cannot run as-is. What Netlify serves is the static HTML dashboard in
+# "hack2dare 2.0/frontend", which is plain HTML loading Tailwind and Chart.js
+# from CDNs, so no build step is needed.
+#
+# The base directory is intentionally left at the repo root so the build image
+# does not try to pip-install requirements.txt (Streamlit, FastAPI, Uvicorn),
+# which the static site does not use.
+[build]
+  command = "echo 'Static site: no build step required'"
+  publish = "hack2dare 2.0/frontend"
